@@ -604,6 +604,11 @@ extension SwiftASTConverter {
                 SwitchExpression does not support interleaved '#if' statements within cases.
                 """)
 
+            case .macroExpansionDecl(let macroExpansion):
+                throw macroExpansion.ext_error(message: """
+                SwitchExpression does not support macro expansion declarations within cases.
+                """)
+
             case .switchCase(let switchCase):
                 let stmts = try convertStatements(switchCase.statements)
 
@@ -622,7 +627,6 @@ extension SwiftASTConverter {
                 }
             }
         }
-
         return SwitchCaseListResult(
             cases: cases,
             defaultCase: defaultCase
