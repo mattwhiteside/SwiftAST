@@ -1535,6 +1535,57 @@ class ControlFlowGraph_CreationStmtTests: XCTestCase {
         XCTAssertEqual(graph.nodesConnected(towards: graph.exit).count, 1)
     }
 
+    func testForLoop_whereClause_shortCircuit() {
+        let stmt: CompoundStatement = [
+            Statement.for(
+                .identifier("i"),
+                .identifier("a"),
+                whereClause: .identifier("b").binary(op: .and, rhs: .identifier("c")),
+                body: [
+                    .expression(.identifier("d"))
+                ]
+            )
+        ]
+
+        let graph = ControlFlowGraph.forCompoundStatement(stmt)
+
+        sanitize(graph)
+        assertGraphviz(
+            graph: graph,
+            matches: """
+                digraph flow {
+                    n1 [label="entry"]
+                    n2 [label="{compound}"]
+                    n3 [label="a"]
+                    n4 [label="{for}"]
+                    n5 [label="b"]
+                    n6 [label="c"]
+                    n7 [label="b && c"]
+                    n8 [label="{compound}"]
+                    n9 [label="{exp}"]
+                    n10 [label="d"]
+                    n11 [label="exit"]
+
+                    n1 -> n2
+                    n2 -> n3
+                    n3 -> n4
+                    n7 -> n4 [color="#aa3333", label="false", penwidth=0.5]
+                    n10 -> n4 [color="#aa3333", penwidth=0.5]
+                    n4 -> n5 [label="next"]
+                    n5 -> n6
+                    n5 -> n7
+                    n6 -> n7
+                    n7 -> n8 [label="true"]
+                    n8 -> n9
+                    n9 -> n10
+                    n4 -> n11 [label="end"]
+                }
+                """
+        )
+        XCTAssertEqual(graph.nodesConnected(from: graph.entry).count, 1)
+        XCTAssertEqual(graph.nodesConnected(towards: graph.exit).count, 1)
+    }
+
     func testReturnStatement() {
         let stmt: CompoundStatement = [
             .return(nil),
