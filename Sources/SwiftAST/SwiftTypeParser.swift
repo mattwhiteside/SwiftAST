@@ -885,10 +885,12 @@ public class SwiftTypeParser {
 }
 
 enum SwiftTypeToken: String, TokenProtocol {
+    nonisolated(unsafe)
     private static let identifierLexer = (.letter | "_") + (.letter | "_" | .digit)*
+    nonisolated(unsafe)
     private static let signedIntegerLexer = ["-"] + .digit+
 
-    public static var eofToken: SwiftTypeToken = .eof
+    public static let eofToken: SwiftTypeToken = .eof
 
     case openParens = "("
     case closeParens = ")"

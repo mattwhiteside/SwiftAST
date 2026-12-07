@@ -9,7 +9,9 @@ func isRecordModeOn() -> Bool {
     recordMode || ProcessInfo.processInfo.environment["RECORD_GRAPHVIZ"] == "1"
 }
 
+nonisolated(unsafe)
 internal var recordMode: Bool = false
+nonisolated(unsafe)
 internal var recordedGraphs: [GraphvizUpdateEntry] = []
 internal func assertGraphviz(
     graph: ControlFlowGraph,
@@ -112,7 +114,7 @@ func throwErrorIfInGraphvizRecordMode(file: StaticString = #file) throws {
 func updateGraphvizCode(entry: GraphvizUpdateEntry) throws {
     let path = URL(fileURLWithPath: entry.file)
 
-    let syntax = try Parser.parse(source: String(contentsOf: path))
+    let syntax = try Parser.parse(source: String(contentsOf: path, encoding: .utf8))
 
     let converter = SourceLocationConverter(fileName: entry.file, tree: syntax)
     let rewriter = GraphvizUpdateRewriter(entry: entry, locationConverter: converter)

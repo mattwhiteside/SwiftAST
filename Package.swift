@@ -1,4 +1,4 @@
-// swift-tools-version: 5.10
+// swift-tools-version: 6.0
 import PackageDescription
 import CompilerPluginSupport
 
@@ -19,7 +19,7 @@ let package = Package(
         .package(url: "https://github.com/LuizZak/MiniLexer.git", exact: "0.10.0"),
         .package(url: "https://github.com/LuizZak/MiniGraphviz.git", exact: "0.2.0"),
         .package(url: "https://github.com/LuizZak/MiniDigraph.git", exact: "0.9.1"),
-        .package(url: "https://github.com/swiftlang/swift-syntax.git", from: "600.0.0"),
+        .package(url: "https://github.com/swiftlang/swift-syntax.git", from: "604.0.0"),
     ],
     targets: [
         .macro(
@@ -62,5 +62,6 @@ let package = Package(
                 .product(name: "SwiftSyntaxMacrosTestSupport", package: "swift-syntax"),
             ]
         )
-    ]
+    ],
+    swiftLanguageModes: [.v6]
 )

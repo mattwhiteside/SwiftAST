@@ -539,6 +539,7 @@ public final class FunctionSignatureParser {
     }
 
     private enum Token: String, TokenProtocol {
+        nonisolated(unsafe)
         private static let identifierLexer = (.letter | "_") + (.letter | "_" | .digit)*
 
         case openParens = "("
@@ -654,6 +655,6 @@ public final class FunctionSignatureParser {
             return nil
         }
 
-        static var eofToken: Token = .eof
+        static let eofToken: Token = .eof
     }
 }

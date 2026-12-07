@@ -152,6 +152,8 @@ class ValueTransformerTests: XCTestCase {
 
         _ = transformer.debugTransform(value: 2, printer.print)
 
+
+
         XCTAssertEqual(
             printer.string(),
             """

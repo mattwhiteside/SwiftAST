@@ -8,7 +8,7 @@ public struct ValueTransformer<T, U> {
     let line: Int
 
     @inlinable
-    public init(file: String = #file, line: Int = #line, transformer: @escaping (T) -> U?) {
+    public init(file: String = #filePath, line: Int = #line, transformer: @escaping (T) -> U?) {
         self.transformer = AnyTransformer(file: file, line: line, closure: { value in
             if let result = transformer(value) {
                 return .success(value: result)
@@ -21,7 +21,7 @@ public struct ValueTransformer<T, U> {
     }
 
     @inlinable
-    public init(line: Int = #line, file: String = #file, transformer: @escaping (T) -> TransformResult<U>) {
+    public init(line: Int = #line, file: String = #filePath, transformer: @escaping (T) -> TransformResult<U>) {
         self.transformer = AnyTransformer(file: file, line: line, closure: { value in
             return transformer(value)
         })
@@ -30,7 +30,7 @@ public struct ValueTransformer<T, U> {
     }
 
     @usableFromInline
-    init<Z>(file: String = #file, line: Int = #line,
+    init<Z>(file: String = #filePath, line: Int = #line,
             previous: ValueTransformer<T, Z>,
             transformer: @escaping (Z) -> U?) {
 
@@ -60,7 +60,7 @@ public struct ValueTransformer<T, U> {
     }
 
     @inlinable
-    public init(keyPath: KeyPath<T, U>, file: String = #file, line: Int = #line) {
+    public init(keyPath: KeyPath<T, U>, file: String = #filePath, line: Int = #line) {
         self.transformer = AnyTransformer(file: file, line: line, closure: {
             .success(value: $0[keyPath: keyPath])
         })
@@ -69,7 +69,7 @@ public struct ValueTransformer<T, U> {
     }
 
     @inlinable
-    public init(keyPath: KeyPath<T, U?>, file: String = #file, line: Int = #line) {
+    public init(keyPath: KeyPath<T, U?>, file: String = #filePath, line: Int = #line) {
         self.transformer = AnyTransformer(file: file, line: line, closure: {
             if let value = $0[keyPath: keyPath] {
                 return .success(value: value)
@@ -126,7 +126,7 @@ public struct ValueTransformer<T, U> {
     }
 
     @inlinable
-    public func transforming<Z>(file: String = #file,
+    public func transforming<Z>(file: String = #filePath,
                                 line: Int = #line,
                                 _ callback: @escaping (U) -> Z?) -> ValueTransformer<T, Z> {
 
@@ -136,7 +136,7 @@ public struct ValueTransformer<T, U> {
     }
 
     @inlinable
-    public func transformingResult<Z>(file: String = #file,
+    public func transformingResult<Z>(file: String = #filePath,
                                       line: Int = #line,
                                       _ callback: @escaping (U) -> TransformResult<Z>) -> ValueTransformer<T, Z> {
 
@@ -146,7 +146,7 @@ public struct ValueTransformer<T, U> {
     }
 
     @inlinable
-    public func validate(file: String = #file,
+    public func validate(file: String = #filePath,
                          line: Int = #line,
                          _ predicate: @escaping (U) -> Bool) -> ValueTransformer<T, U> {
 
@@ -160,7 +160,7 @@ public struct ValueTransformer<T, U> {
     }
 
     @inlinable
-    public func validateResult(file: String = #file,
+    public func validateResult(file: String = #filePath,
                                line: Int = #line,
                                _ predicate: @escaping (U) -> TransformResult<U>) -> ValueTransformer<T, U> {
 
@@ -182,7 +182,7 @@ public struct ValueTransformer<T, U> {
     }
 
     @inlinable
-    public func validate(file: String = #file,
+    public func validate(file: String = #filePath,
                          line: Int = #line,
                          matcher: ValueMatcher<U>) -> ValueTransformer<T, U> {
 
@@ -329,7 +329,7 @@ public extension ValueTransformer where T == U {
 public extension ValueTransformer where U: MutableCollection {
 
     @inlinable
-    func transformIndex(file: String = #file,
+    func transformIndex(file: String = #filePath,
                         line: Int = #line,
                         index: U.Index,
                         transformer: ValueTransformer<U.Element, U.Element>) -> ValueTransformer {
@@ -348,7 +348,7 @@ public extension ValueTransformer where U: MutableCollection {
     }
 
     @inlinable
-    func replacing(file: String = #file,
+    func replacing(file: String = #filePath,
                    line: Int = #line,
                    index: U.Index,
                    with newValue: U.Element) -> ValueTransformer {
@@ -368,7 +368,7 @@ public extension ValueTransformer where U: MutableCollection {
 public extension ValueTransformer where U: RangeReplaceableCollection {
 
     @inlinable
-    func removing(file: String = #file,
+    func removing(file: String = #filePath,
                   line: Int = #line,
                   index: U.Index) -> ValueTransformer {
 
@@ -387,7 +387,7 @@ public extension ValueTransformer where U: RangeReplaceableCollection {
 public extension ValueTransformer where U: Sequence {
 
     @inlinable
-    func removingFirst(file: String = #file,
+    func removingFirst(file: String = #filePath,
                        line: Int = #line) -> ValueTransformer<T, DropFirstSequence<U>> {
 
         transforming(file: file, line: line) { value in

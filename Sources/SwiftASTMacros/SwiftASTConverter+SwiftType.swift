@@ -157,8 +157,18 @@ extension SwiftASTConverter {
     ) throws -> ExprSyntax {
 
         if let genericArgs = genericArgumentClause {
-            let args = try genericArgs.arguments.map {
-                try convertType($0.argument)
+            let args: [ExprSyntax] = try genericArgs.arguments.map {
+                switch $0.argument {
+                case .type(let type):
+                    return try convertType(type)
+
+                case .expr(let expr):
+                    guard let cast = expr.as(IntegerLiteralExprSyntax.self), let _ = Int(cast.description) else {
+                        throw $0.argument.ext_error(message: "Only integer generic expression arguments are supported")
+                    }
+
+                    return "\(cast)"
+                }
             }
 
             return """

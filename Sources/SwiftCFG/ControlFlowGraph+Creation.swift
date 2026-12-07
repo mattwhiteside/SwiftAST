@@ -11,8 +11,8 @@ import SwiftAST
 
 public extension ControlFlowGraph {
     /// Options that can be specified during generation of control flow graphs.
-    struct GenerationOptions {
-        public static var `default`: Self = Self()
+    struct GenerationOptions: Sendable {
+        public static let `default`: Self = Self()
 
         /// If `true`, generates marker nodes between code scope changes.
         public var generateEndScopes: Bool

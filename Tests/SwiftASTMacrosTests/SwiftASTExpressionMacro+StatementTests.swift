@@ -989,7 +989,7 @@ class SwiftASTExpressionMacro_StatementTests: XCTestCase {
         _ macro: String,
         expandedSource: String,
         _ diagnostics: [DiagnosticSpec],
-        file: StaticString = #file,
+        file: StaticString = #filePath,
         line: UInt = #line
     ) {
         assertMacroExpansion(

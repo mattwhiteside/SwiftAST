@@ -48,8 +48,11 @@ class SwiftASTTypeMacroImplementation {
         guard let inputType = node.genericArgumentClause?.arguments.first else {
             throw MacroError.message("Expected a generic type in the macro declaration")
         }
+        guard case .type(let argType) = inputType.argument else {
+            throw MacroError.message("Expected a generic type in the macro declaration")
+        }
 
-        let result = try SwiftASTConverter.convertType(inputType.argument)
+        let result = try SwiftASTConverter.convertType(argType)
 
         let formatter = basicFormat()
         if let formatted = result.formatted(using: formatter).as(ExprSyntax.self) {

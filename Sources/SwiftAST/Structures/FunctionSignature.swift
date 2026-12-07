@@ -390,7 +390,7 @@ public struct FunctionSignature: Hashable {
     }
 
     /// Defines traits for a function signature.
-    public struct Traits: Codable, OptionSet, Hashable, CustomStringConvertible {
+    public struct Traits: Codable, OptionSet, Hashable, CustomStringConvertible, Sendable {
         public var rawValue: Int
 
         public init(rawValue: Int) {
